@@ -30,4 +30,4 @@ Next.js가 사이트를 빌드하고, Vite는 Vitest 테스트 환경에서 사�
 
 ## 배포
 
-GitHub의 `im-paper/paper` 저장소에 연결된 기존 Vercel 프로젝트를 사용합니다. `vercel.json`은 pnpm 설치, Next.js 빌드와 정적 출력 폴더를 지정합니다. GitHub 운영 브랜치의 변경 사항으로 운영 배포를 실행합니다.
+GitHub의 `im-paper/paper` 저장소에 연결된 기존 Vercel 프로젝트를 사용합니다. `vercel.json`은 pnpm 설치와 Next.js 빌드를 지정합니다. Vercel은 Next.js의 정적 출력 경로를 자동으로 감지합니다. GitHub 운영 브랜치의 변경 사항으로 운영 배포를 실행합니다.
