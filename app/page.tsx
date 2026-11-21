@@ -1,5 +1,5 @@
-import DiaryHome from '@/app/components/DiaryHome';
+import { Portfolio } from "./components/Portfolio";
 
 export default function Home() {
-  return <DiaryHome />;
+  return <Portfolio />;
 }

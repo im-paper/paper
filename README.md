@@ -1,38 +1,33 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PAPER
 
-## Getting Started
+브랜딩, 디지털, 그래픽, 실험 작업을 모은 디자인 포트폴리오입니다. Next.js App Router를 정적 HTML로 내보내고, 작업 편집은 브라우저에서 처리합니다.
 
-First, run the development server:
+## 개발
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
+Node.js 22.12 이상과 pnpm 10.34.9를 사용합니다.
+
+```sh
+pnpm install --frozen-lockfile
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+```sh
+pnpm lint
+pnpm typecheck
+pnpm format:check
+pnpm test
+pnpm build
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Next.js가 사이트를 빌드하고, Vite는 Vitest 테스트 환경에서 사용합니다. 빌드 결과는 `out/`에 생성됩니다.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 작업 추가 및 공개
 
-## Learn More
+1. 사이트에서 **작업 추가**를 눌러 정보를 입력하고 이미지를 파일 또는 HTTPS 주소로 지정합니다. 추가한 작업은 해당 브라우저에 저장되며 카드 상세 화면에서 수정하거나 삭제할 수 있습니다.
+2. 공개할 작업을 준비한 뒤 **공개 목록 JSON 받기**로 내려받습니다. 다운로드 파일에는 브라우저에 추가한 작업과 현재 배포에 포함된 공개 작업이 들어 있습니다. 공개 전에 목록을 검토하세요.
+3. 내려받은 파일을 `app/lib/public-projects.json`에 반영해 GitHub에 올리면 기존 Vercel 연결을 통해 제작 사이트에 반영됩니다. 첫 작업을 공개하면 샘플 작업이 사라집니다. 공개 작업을 수정하거나 내릴 때는 저장소의 JSON을 수정합니다.
+4. 저장소에서 이미지를 직접 관리할 때는 파일을 `public/projects/`에 두고 `cover` 값을 `/projects/파일명.webp` 형태로 지정합니다.
 
-To learn more about Next.js, take a look at the following resources:
+## 배포
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# paper
-# paper
+GitHub의 `im-paper/paper` 저장소에 연결된 기존 Vercel 프로젝트를 사용합니다. `vercel.json`은 pnpm 설치, Next.js 빌드와 정적 출력 폴더를 지정합니다. GitHub 운영 브랜치의 변경 사항으로 운영 배포를 실행합니다.
