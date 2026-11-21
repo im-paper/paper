@@ -4,7 +4,7 @@
 
 ## 개발
 
-Node.js 22.12 이상과 pnpm 10.34.9를 사용합니다.
+Node.js 22.12 이상의 22.x 버전과 pnpm 10.34.9를 사용합니다.
 
 ```sh
 pnpm install --frozen-lockfile
